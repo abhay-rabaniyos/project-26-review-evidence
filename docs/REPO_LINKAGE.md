@@ -1,0 +1,72 @@
+# Repository linkage — P00
+
+Prepared 2026-12-21. Fields are marked PENDING where owner input was not supplied. No repository was pushed, created or published by P00.
+
+| Linkage field | Value |
+| --- | --- |
+| Source code repository | `https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` |
+| Starting AA008 SHA | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` (pinned candidate from Set 01; tree `4548fbfe1b23427eb77a0a58df74aba830d8ec6b`) |
+| Phase 2.3 regression reference SHA | `59efa996d47ada21d2348636c967cc1f780ae8ca` |
+| Tested source SHA | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` |
+| Local workspace HEAD before P00 evidence | `cf78e1d14b0a68a57a32fe0d0de911b37e407d2d` |
+| P00 evidence/adoption commit (docs-only delta) | PENDING local commit at handoff; see `git log` / handoff message. Runtime code delta vs tested SHA: NONE. |
+| Approved instructions repository URL + SHA | **PENDING** — no instructions repository URL/SHA supplied. Local supplied artifact hashes: `docs/phase-evidence/P00/source/instructions_sha256.txt` |
+| Phase discussion link | **PENDING** — no GitHub discussion URL supplied |
+| Approved decision IDs / resolutions | **PENDING** — DEC-01, DEC-11 and IG-09 disposition required; see `docs/Customer_Validation_Queue/P00_Business_Questions.md` |
+| Owner / reviewer | **PENDING** |
+| Approval record link | **PENDING** |
+| Phase 3 disposition | **PENDING** — candidate includes unverified Phase 3 delta after Phase 2.3; not adopted as accepted evidence |
+| Base evidence folder | `docs/phase-evidence/P00/` |
+| Repomix | `docs/phase-evidence/P00/repomix/repomix-output.xml` (SHA-256 `324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17`) |
+| Phase post URL recorded in gap register | `NOT_PROVIDED_PENDING` |
+
+Original source reference from Set 01: `https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence/commit/59efa996d47ada21d2348636c967cc1f780ae8ca`
+
+## Repository linkage — P01-W01
+
+Prepared 2026-12-25. Committed and pushed by owner instruction on 2026-12-25.
+Fields are marked PENDING or NOT_SUPPLIED where owner input was not supplied.
+
+| Linkage field | Value |
+| --- | --- |
+| Authorization discussion reference | Owner instruction message for Project 26, P01-W01 implementation, dated 2026-12-25 (local thread; no GitHub discussion URL supplied): P01 Initial Assessment ACCEPTED; P01 Implementation AUTHORIZED WITH BOUNDED CONDITIONS; W01–W04 authorized in published sequence; W01 only requested. |
+| Accepted P00 phase-specific Repomix used as evidence | `docs/phase-evidence/P00/repomix/repomix-output.xml` (SHA-256 `324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17`) |
+| Authorized application baseline | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` |
+| P01 starting revision | `309b67f6dfa6f4ff5d802d1cf3a514e60c0602ea` (local `main` HEAD before W01 edits) |
+| Target repository | `https://github.com/FDE-Projects-Infocreon/Project-26---Enterprise-Data-Migration-Transformation-Intelligence-Platform` (`fde` remote) |
+| W01 tested revision | Working tree based on `309b67f6dfa6f4ff5d802d1cf3a514e60c0602ea`; committed unchanged as `2ba9cbb4f8363f8ad383df2405bcb662642904dd` |
+| W01 exact tested commit | `2ba9cbb4f8363f8ad383df2405bcb662642904dd`; full backend suite re-executed on a clean git archive of this commit with real PostgreSQL: 63 passed, exit 0 (`docs/phase-evidence/P01/logs/pytest-p01-full-at-tested-commit.log`) |
+| W01 commit / push | `2ba9cbb4f8363f8ad383df2405bcb662642904dd` on `main`; push `309b67f..2ba9cbb`; remote `main` verified at the same SHA |
+| W01 evidence-only commit | `1a78058aa56a5a0986967c8c6e76a619fb2cb076`; docs/evidence only, runtime/test diff empty (`docs/phase-evidence/P01/logs/source-reconciliation.log`) |
+| W01 commit comparison link | `https://github.com/FDE-Projects-Infocreon/Project-26---Enterprise-Data-Migration-Transformation-Intelligence-Platform/compare/309b67f6dfa6f4ff5d802d1cf3a514e60c0602ea...2ba9cbb4f8363f8ad383df2405bcb662642904dd` (repository is PRIVATE; owner will publish it or add the reviewer) |
+| W01 tested-commit Repomix | `docs/phase-evidence/P01/repomix/repomix-output.xml`; SHA-256 `1a5584ac4bc0e800491700d54a868b265e53b4c70bb5ed3271a9954367c053ff`; 64 files included of 135 tracked at `2ba9cbb`; coverage manifest `docs/phase-evidence/P01/repomix/P01_REPOMIX_MANIFEST.csv` |
+| Public application / evidence repository URL | **PENDING** — the FDE Project 26 repository is private; the connected account has write permission only and cannot change visibility or add collaborators |
+| W01 review response | `docs/phase-evidence/P01/P01_REVIEW_RESPONSE.md` |
+| Approved instructions repository URL + SHA | **NOT_SUPPLIED** — local supplied artifacts hashed in `docs/phase-evidence/P01/source/instructions_sha256.txt` |
+| Phase discussion link | **NOT_SUPPLIED** — local owner instruction message recorded above |
+| Owner / reviewer | **PENDING** owner review and approval |
+| Base evidence folder | `docs/phase-evidence/P01/` |
+| W01 report | `docs/phase-evidence/P01/P01_W01_REPORT.md` |
+| W01 progress comment | `docs/phase-evidence/P01/P01_W01_GITHUB_COMMENT.md` |
+| Database setup | `docs/DATABASE_SETUP.md` |
+| Customer questions | `docs/Customer_Validation_Queue/P01_Business_Questions.md` |
+
+## Repository linkage — P01-W02..W04 (backend only)
+
+Prepared 2026-12-25. Backend implementation for the remaining P01 work items;
+no frontend change. Commit/push status is recorded in git history and the handoff
+message.
+
+| Linkage field | Value |
+| --- | --- |
+| Scope | P01-W02 (R01-02), P01-W03 (R01-03), P01-W04 (R01-04) backend only |
+| Starting revision | `8aef23eab4752d1199a297007191b1e6e9bbaef7` |
+| Target repository | `https://github.com/FDE-Projects-Infocreon/Project-26---Enterprise-Data-Migration-Transformation-Intelligence-Platform` (`fde` remote) |
+| Migration | `backend/app/db/migrations/0002_project_workflow_approval_audit.sql` |
+| Full suite | `docs/phase-evidence/P01/logs/pytest-p01-w02-w04-full.log` — 81 passed, real PostgreSQL, exit 0 |
+| Migration log | `docs/phase-evidence/P01/logs/migration-cli-0002.log` — both migrations applied then skipped, exit 0 |
+| Validation results | `docs/phase-evidence/P01/validation/P01_W02_W04_VALIDATION_RESULTS.csv` |
+| Report | `docs/phase-evidence/P01/P01_W02_W04_REPORT.md` |
+| Database setup | `docs/DATABASE_SETUP.md` |
+| Repository accessibility | Still PRIVATE; owner action pending |
+| Owner / reviewer | **PENDING** owner review and approval |
