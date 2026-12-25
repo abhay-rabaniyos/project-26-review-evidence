@@ -108,16 +108,16 @@
     "project_guide/**"
   ],
   "path_missing_from_included_repo_entries": [],
-  "repomix_bytes": 371488,
+  "repomix_bytes": 477287,
   "repomix_file": "repomix/repomix-output.xml",
-  "repomix_included_files": 74,
+  "repomix_included_files": 81,
   "repomix_paths_not_in_commit": [],
-  "repomix_sha256": "5b1df36774d878422f27761e19ef300d02c72bb9e1f0680b801d07ede871464b",
+  "repomix_sha256": "7b24015220026727cb6922fe6b0526c3abaa11baa00e45eb395769f5b7ea562c",
   "security_excluded_files": [
     ".env.example",
     "frontend/package-lock.json",
     "project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf"
   ],
-  "tested_commit": "9948fb2f41713a500e2f1a8ff59b17b18d70be67",
-  "tracked_files_at_commit": 159
+  "tested_commit": "4b86535edd1ab49f658f64d6d65ba7332925d967",
+  "tracked_files_at_commit": 166
 }
