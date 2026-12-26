@@ -1,63 +1,53 @@
-# Application commit references
+# Application commits and evidence references
 
-Application source repository:
-https://github.com/abhay-rabaniyos/project-26-crm-migration
+## P02 — Connector contracts and safe snapshot acquisition
 
-Branch: `main` (public, full existing Git history preserved).
+- Approved P02 starting revision:
+  `baed47914d3949c967bd693f8dd0393105b83cc9`
+- Exact P02 tested implementation commit:
+  `d6c5e2ef674584df9b7bcd71161ba09e271be9df`
+- Source comparison:
+  https://github.com/abhay-rabaniyos/project-26-crm-migration/compare/baed47914d3949c967bd693f8dd0393105b83cc9...d6c5e2ef674584df9b7bcd71161ba09e271be9df
+- Full backend suite at tested commit: 108 passed, 1 inherited deprecation
+  warning, exit 0 (`docs/phase-evidence/P02/logs/pytest-p02-full.log`).
+- P00 regression: 33 passed, exit 0
+  (`docs/phase-evidence/P02/logs/pytest-p00-regression.log`).
+- Frontend production build: `tsc && vite build` passed, exit 0
+  (`docs/phase-evidence/P02/logs/frontend-build-p02.log`).
+- Clean migration 0001-0005 then repeat SKIPPED; schema 13 tables / 113
+  constraints / 13 triggers (`docs/phase-evidence/P02/validation/P02_CONNECTOR_VALIDATION.json`).
+- Actual Uvicorn stop/start retained snapshots, versions, audit and connection
+  state; re-read created snapshot version 2 without replacing version 1.
+- Real PostgreSQL read-only role: source insert/update/delete/create/drop and
+  destination insert/update/delete denied with `InsufficientPrivilege`; source
+  and destination rows unchanged; revoked credentials produced sanitized
+  `CONNECTOR_AUTH_FAILED` and `CONNECTOR_PERMISSION_DENIED`.
+- Browser connection workspace walkthrough: 6 steps, 6 screenshots, 0 JS
+  console errors, analyst and reviewer role journeys with API-UI parity.
+- P02 Repomix: 96 included of 225 tracked files, 734,913 bytes, SHA-256
+  `85844499d3886de27713892a185a84db63481afe4d69ff5427717d8b2843df40`.
+- P02 evidence repository commit: recorded in the P02 completion comment after
+  push and verified against the remote.
 
-| Stage | Commit SHA | Purpose |
-| --- | --- | --- |
-| Accepted AA008 baseline | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` | Accepted P00 source baseline |
-| P00 evidence adoption | `13e40ccf1b2121b32e83c62600ee4862b0133051` | Record P00 baseline adoption and characterization evidence |
-| P01 starting revision | `309b67f6dfa6f4ff5d802d1cf3a514e60c0602ea` | Main before P01-W01 edits |
-| P01-W01 tested source | `2ba9cbb4f8363f8ad383df2405bcb662642904dd` | Tenant, membership and scoped project foundation |
-| P01-W01 evidence record | `1a78058aa56a5a0986967c8c6e76a619fb2cb076` | Commit and push evidence |
-| P01-W01 reconciliation | `8aef23eab4752d1199a297007191b1e6e9bbaef7` | Tested commit and Repomix reconciliation |
-| P01-W02..W04 backend tested source | `9948fb2f41713a500e2f1a8ff59b17b18d70be67` | Grants, approvals, lifecycle, audit and advisory backend workspace |
-| P01 gap register update (previous main) | `d7bfbf3d014380ae144d3e2b7cec5e76a25d452b` | Docs-only gap register refresh |
-| **P01 completion tested source** | `4b86535edd1ab49f658f64d6d65ba7332925d967` | Migration 0003, authorization invariants, lifecycle concurrency, full P00 scenario reconciliation and role-first frontend workspace |
-| P01 completion evidence-only update | `1209a0f68943fb4a486b9e237274ab8924e17d7a` | Final completion report, evidence, gap/CQ updates and fresh Repomix coverage; no runtime change after tested commit |
-| **P01 submission-workflow tested source** | `0cb1818f4f9776ee24d38a1d30ff340d926ab9e4` | Migration 0004, explicit DRAFT -> IN_REVIEW submission before reviewer decision, updated tests, frontend and evidence scripts |
-| **P01 submission-workflow evidence-only update** | `baed47914d3949c967bd693f8dd0393105b83cc9` | Refreshed validation logs, UI screenshots, restart evidence, Repomix and report for tested commit 0cb1818 |
+## P01 — Enterprise foundation and scoped projects
 
-## Direct links
+- Previous tested implementation: `4b86535edd1ab49f658f64d6d65ba7332925d967`
+  — 95 passed; migrations 0001-0003; 9-step walkthrough with 10 screenshots.
+- Final P01 tested implementation: `0cb1818f4f9776ee24d38a1d30ff340d926ab9e4`
+  — adds migration 0004 and explicit draft submission-for-review lifecycle;
+  97 passed, 1 warning, exit 0; P00 regression 33 passed; frontend build
+  passed; clean 0001-0004 then skipped, 10 tables / 77 constraints / 8 triggers;
+  restart validation and 9-step browser walkthrough passed (10 screenshots).
+- P01 evidence repository revision: `a55d5d0686e90d8376d347d61b1859ce67f66ee4`.
+- Owner accepted P01 with documented limitations and authorized P02 in the
+  current P02 discussion.
 
-- P01 completion tested source:
-  https://github.com/abhay-rabaniyos/project-26-crm-migration/commit/4b86535edd1ab49f658f64d6d65ba7332925d967
-- P01 completion docs/evidence-only update:
-  https://github.com/abhay-rabaniyos/project-26-crm-migration/commit/1209a0f68943fb4a486b9e237274ab8924e17d7a
-- Comparison from P01 starting revision to final tested source:
-  https://github.com/abhay-rabaniyos/project-26-crm-migration/compare/309b67f6dfa6f4ff5d802d1cf3a514e60c0602ea...4b86535edd1ab49f658f64d6d65ba7332925d967
-- Comparison from previous backend tested source to final tested source:
-  https://github.com/abhay-rabaniyos/project-26-crm-migration/compare/9948fb2f41713a500e2f1a8ff59b17b18d70be67...4b86535edd1ab49f658f64d6d65ba7332925d967
+## Earlier tested commits
 
-## Test execution at exact tested commits
-
-- `2ba9cbb4f8363f8ad383df2405bcb662642904dd`: full backend suite on clean
-  archive with real PostgreSQL 16.16; 63 passed, exit 0.
-- `9948fb2f41713a500e2f1a8ff59b17b18d70be67`: full backend suite with real
-  PostgreSQL 16.16; 81 passed, exit 0.
-- `4b86535edd1ab49f658f64d6d65ba7332925d967`: full backend suite with real
-  PostgreSQL 16.16; 95 passed, 1 nonblocking deprecation warning, exit 0.
-  P00 regression files: 33 passed, exit 0. Frontend production build:
-  `tsc && vite build` passed. Clean migration 0001-0003 and repeat skip passed.
-  Actual Uvicorn stop/start against isolated PostgreSQL database passed all
-  retention checks. Browser role walkthrough: 9 steps, 10 screenshots, 0 JS
-  console errors. P00 baseline: 3 seeds + 6 fixtures = 9/9 reconciled.
-- `0cb1818f4f9776ee24d38a1d30ff340d926ab9e4`: full backend suite with real
-  PostgreSQL 16.16; 97 passed, 1 nonblocking deprecation warning, exit 0.
-  P00 regression files: 33 passed, exit 0. Frontend production build:
-  `tsc && vite build` passed. Clean migration 0001-0004 and repeat skip passed;
-  10 tables / 77 constraints / 8 triggers. Actual Uvicorn stop/start retained
-  archived state, submitted-then-approved draft, approval digest, 5 audit
-  events and summary. Browser role walkthrough: 9 steps including UI submit
-  for review, 10 recaptured screenshots, 0 JS console errors.
-
-## Current application main head
-
-- Current `main`: `baed47914d3949c967bd693f8dd0393105b83cc9` (docs/evidence-only
-  update after the exact tested implementation commit)
-- Exact tested implementation commit:
-  `0cb1818f4f9776ee24d38a1d30ff340d926ab9e4`
-- Docs/evidence-only update:
-  https://github.com/abhay-rabaniyos/project-26-crm-migration/commit/baed47914d3949c967bd693f8dd0393105b83cc9
+- `2ba9cbb4f8363f8ad383df2405bcb662642904dd`: P01-W01 backend; 63 passed, exit 0.
+- `9948fb2f41713a500e2f1a8ff59b17b18d70be67`: backend-only P01-W02..W04;
+  81 passed, exit 0.
+- `4b86535edd1ab49f658f64d6d65ba7332925d967`: consolidated P01 including
+  workspace UI; 95 passed, exit 0; 33 P00 regression passed; 9-step UI
+  walkthrough, 10 screenshots, 0 JS console errors; 9/9 P00 scenario
+  reconciliation.
