@@ -10,9 +10,9 @@ final consolidated P01 completion evidence package for independent review.
 - Branch: `main`
 - Visibility: public
 - Exact tested implementation commit:
-  `4b86535edd1ab49f658f64d6d65ba7332925d967`
+  `0cb1818f4f9776ee24d38a1d30ff340d926ab9e4`
 - Current application `main` (docs/evidence-only update after tested commit):
-  `1209a0f68943fb4a486b9e237274ab8924e17d7a`
+  `baed47914d3949c967bd693f8dd0393105b83cc9`
 - Commit references: [`APPLICATION_COMMITS.md`](APPLICATION_COMMITS.md)
 
 The application repository preserves full existing Git history, including the
@@ -29,15 +29,15 @@ final status distinctions. No owner acceptance is claimed and P02 is not started
 ## Latest sanitized Repomix
 
 Generated from a clean `git archive` of application commit
-`4b86535edd1ab49f658f64d6d65ba7332925d967` with `repomix@1.19.0`.
+`0cb1818f4f9776ee24d38a1d30ff340d926ab9e4` with `repomix@1.19.0`.
 
 | Field | Value |
 | --- | --- |
 | File | [`repomix/repomix-output.xml`](repomix/repomix-output.xml) |
-| SHA-256 | `7b24015220026727cb6922fe6b0526c3abaa11baa00e45eb395769f5b7ea562c` |
-| Size | 477,287 bytes |
-| Tracked files at tested commit | 166 |
-| Files included | 81 |
+| SHA-256 | `07972d3130548b9316442316176df5a7415e55ba4eaf64d29533a6cb865571cb` |
+| Size | 507,423 bytes |
+| Tracked files at tested commit | 191 |
+| Files included | 82 |
 | Included paths outside tested commit | 0 |
 | Missing paths within selected coverage | 0 |
 | Coverage manifest | [`repomix/REPOMIX_MANIFEST.csv`](repomix/REPOMIX_MANIFEST.csv) |
@@ -62,12 +62,12 @@ excluded from the code snapshot and are stored in `docs/` here. Local `.env`,
 | `docs/phase-evidence/P01/P01_COMPLETION_REPORT.md` | Consolidated P01 completion report |
 | `docs/phase-evidence/P01/validation/` | Completion validation matrix, P00 scenario reconciliation, restart validation JSON and prior W01/W02-W04 matrices |
 | `docs/phase-evidence/P01/ui/` | 10 P01 role-workspace screenshots and walkthrough/API-UI parity JSON |
-| `docs/phase-evidence/P01/logs/` | Backend 95-test log, 33-test P00 regression log, frontend build log, actual API restart log, UI log and Repomix logs |
+| `docs/phase-evidence/P01/logs/` | Backend 97-test log, 33-test P00 regression log, frontend build log, actual API restart log, UI log and Repomix logs |
 | `docs/phase-evidence/P01/repomix/` | Repomix snapshot and source coverage manifest at exact tested commit |
-| `repomix/` | Latest sanitized Repomix, coverage manifest, summary and generation logs for exact tested commit `4b86535` |
+| `repomix/` | Latest sanitized Repomix, coverage manifest, summary and generation logs for exact tested commit `0cb1818` |
 | `docs/gap-analysis/GAP_REGISTER.csv` | Canonical gap register with reviewer observations reconciled (GAP-P01-01..14) |
 | `docs/Customer_Validation_Queue/` | Open P00 and P01 owner questions (CQ-P01-01..04 remain OPEN) |
-| `docs/DATABASE_SETUP.md` | PostgreSQL setup, migrations 0001-0003, identity, grants, lifecycle, endpoints and workspace setup |
+| `docs/DATABASE_SETUP.md` | PostgreSQL setup, migrations 0001-0004, identity, grants, lifecycle, endpoints and workspace setup |
 | `docs/REPO_LINKAGE.md` | Revision and evidence linkage record |
 | `APPLICATION_COMMITS.md` | Application commit references and validation results |
 
@@ -75,10 +75,10 @@ excluded from the code snapshot and are stored in `docs/` here. Local `.env`,
 
 | Validation | Evidence | Result |
 | --- | --- | --- |
-| Full backend suite at tested commit | `docs/phase-evidence/P01/logs/pytest-p01-completion-full.log` | 95 passed, 1 nonblocking deprecation warning, exit 0 |
+| Full backend suite at tested commit | `docs/phase-evidence/P01/logs/pytest-p01-completion-full.log` | 97 passed, 1 nonblocking deprecation warning, exit 0 |
 | Accepted P00 regression | `docs/phase-evidence/P01/logs/pytest-p00-regression-final.log` | 33 passed, exit 0 |
 | Frontend production build | `docs/phase-evidence/P01/logs/frontend-build-p01-completion.log` | `tsc && vite build` passed, exit 0 |
-| Clean and repeat migrations | `docs/phase-evidence/P01/logs/api-restart-validation.log` | 0001-0003 applied then all SKIPPED; 10 tables, 77 constraints, 7 triggers |
+| Clean and repeat migrations | `docs/phase-evidence/P01/logs/api-restart-validation.log` | 0001-0004 applied then all SKIPPED; 10 tables, 77 constraints, 8 triggers |
 | Actual API process restart | `docs/phase-evidence/P01/validation/P01_RESTART_VALIDATION.json` | PASS: archived state, workflow, approved draft, approval digest, summary and audit retained in fresh process |
 | Role-based UI walkthrough | `docs/phase-evidence/P01/ui/P01_UI_WALKTHROUGH.json` | 9 steps PASS, 10 screenshots, 0 JavaScript console errors, API-UI parity confirmed |
 | Nine P00 scenarios | `docs/phase-evidence/P01/validation/P01_P00_SCENARIO_RECONCILIATION.csv` | 3 seeds + 6 fixtures = 9 PASS |
