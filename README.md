@@ -1,52 +1,53 @@
 # Project 26 — Review and Evidence Repository
 
-Public review evidence for Project 26, currently **P02 — Connector contracts
-and safe snapshot acquisition**. This repository is separate from the
-application source repository. It contains the latest submitted phase evidence
-(P02) and the retained P00/P01 evidence history.
+Public review evidence for Project 26, currently **P03 — Schema discovery and
+profiling**. This repository is separate from the application source
+repository. It contains the latest submitted phase evidence (P03) and the
+retained P00/P01/P02 evidence history.
 
 ## Application source repository
 
 - Repository: https://github.com/abhay-rabaniyos/project-26-crm-migration
 - Branch: `main`
 - Visibility: public
-- Approved P02 starting revision:
-  `baed47914d3949c967bd693f8dd0393105b83cc9`
-- Exact P02 tested implementation commit:
-  `d6c5e2ef674584df9b7bcd71161ba09e271be9df`
+- Approved P03 starting revision:
+  `65f27c05f6998beaafeeaddf7993f632622d9e7c`
+- Exact P03 tested implementation commit:
+  `89c4aecbb0934858039fb1c82a218e681d59d458`
 - Current application `main` (docs/evidence-only update after tested commit):
-  see the P02 completion comment and repository head
+  `19a937e2b994c489159e12dd30bcdacbdbf42081`
 - Commit references: [`APPLICATION_COMMITS.md`](APPLICATION_COMMITS.md)
 
 The application repository preserves full existing Git history, including the
-accepted AA008 baseline, P00 adoption, P01 work and P02 implementation.
+accepted AA008 baseline, P00 adoption, P01 work, P02 implementation and P03
+implementation.
 
-## P02 completion report
+## P03 completion report
 
-The P02 report is at
-[`docs/phase-evidence/P02/P02_COMPLETION_REPORT.md`](docs/phase-evidence/P02/P02_COMPLETION_REPORT.md).
+The P03 report is at
+[`docs/phase-evidence/P03/P03_COMPLETION_REPORT.md`](docs/phase-evidence/P03/P03_COMPLETION_REPORT.md).
 It covers starting and tested commits, governing documentation provenance and
-checksums, owner decision dispositions, P02-W01..W05 implementation summary,
-validation commands and results, database permission and unchanged-record
-evidence, snapshot immutability and hash evidence, connection workspace
-screenshots and role journey, Repomix coverage, gap register and Customer
-Validation Queue updates, and explicit limitations.
+checksums, owner decision dispositions, P03-W01..W04 implementation summary,
+the RF-P02-03 closure evidence, validation commands and results, database
+counts and migration evidence, discovery workspace screenshots and role
+journey, Repomix coverage, gap register and Customer Validation Queue updates,
+and explicit limitations.
 
-P02 is submitted for owner review. No owner acceptance of P02 is claimed and no
-P03 work is authorized or started.
+P03 is submitted for owner review. No owner acceptance of P03 is claimed and no
+P04 work is authorized or started.
 
 ## Latest sanitized Repomix
 
 Generated from a clean `git archive` of application commit
-`d6c5e2ef674584df9b7bcd71161ba09e271be9df` with `repomix@1.19.0`.
+`89c4aecbb0934858039fb1c82a218e681d59d458` with `repomix@1.19.0`.
 
 | Field | Value |
 | --- | --- |
 | File | [`repomix/repomix-output.xml`](repomix/repomix-output.xml) |
-| SHA-256 | `85844499d3886de27713892a185a84db63481afe4d69ff5427717d8b2843df40` |
-| Size | 734,913 bytes |
-| Tracked files at tested commit | 225 |
-| Files included | 96 |
+| SHA-256 | `918643fa1512bc5dfcf2367d24aa4e680c5d132a170d3b123d947b2defe60830` |
+| Size | 951,630 bytes |
+| Tracked files at tested commit | 253 |
+| Files included | 109 |
 | Included paths outside tested commit | 0 |
 | Missing paths within selected coverage | 0 |
 | Coverage manifest | [`repomix/REPOMIX_MANIFEST.csv`](repomix/REPOMIX_MANIFEST.csv) |
@@ -55,10 +56,11 @@ Generated from a clean `git archive` of application commit
 | Manifest log | [`repomix/manifest-generation.log`](repomix/manifest-generation.log) |
 
 Repomix security check flagged and excluded `.env.example` (placeholder-only
-template, separately reviewable in Git). `backend/fixtures/p02/synthetic_accounts_p02.xlsx`
-(binary synthetic fixture), `frontend/package-lock.json` and the binary guide
-PDF are default/explicit exclusions verified separately by SHA-256 in
-`docs/phase-evidence/P02/repomix/P02_REPOMIX_MANIFEST.csv`. Local `.env`,
+template, separately reviewable in Git).
+`backend/fixtures/p02/synthetic_accounts_p02.xlsx` (binary synthetic fixture),
+`frontend/package-lock.json` and the binary guide PDF are default/explicit
+exclusions verified separately by SHA-256 in
+`docs/phase-evidence/P03/repomix/P03_REPOMIX_MANIFEST.csv`. Local `.env`,
 `P001/`, `md_files/`, dependencies, build output and caches were never
 committed.
 
@@ -68,55 +70,61 @@ committed.
 | --- | --- |
 | `docs/phase-evidence/P00/` | Accepted P00 baseline evidence and baseline screenshots |
 | `docs/phase-evidence/P01/` | Retained P01 completion evidence, 10 screenshots, logs, validation and Repomix |
-| `docs/phase-evidence/P02/P02_COMPLETION_REPORT.md` | P02 completion report |
-| `docs/phase-evidence/P02/P02_DECISION_DISPOSITIONS_AND_PROVENANCE.md` | Approved baseline, documentation provenance and DEC-02/03/04/06/08/12 dispositions |
-| `docs/phase-evidence/P02/validation/` | `P02_VALIDATION_RESULTS.csv` and `P02_CONNECTOR_VALIDATION.json` (27 checks, including real DB permission evidence) |
-| `docs/phase-evidence/P02/ui/` | 6 P02 connection-workspace screenshots and walkthrough/API-UI parity JSON |
-| `docs/phase-evidence/P02/logs/` | 108-test backend log, 33-test P00 log, frontend build log, connector/restart/DB permission log, UI log and Repomix logs |
-| `docs/phase-evidence/P02/repomix/` | Repomix snapshot, coverage manifest, summary and source checksums at exact tested commit |
-| `docs/phase-evidence/P02/source/instructions_sha256.txt` | Governing documentation version/file checksums under owner-approved provenance mechanism |
-| `repomix/` | Latest sanitized Repomix, coverage manifest, summary and generation logs for exact tested commit `d6c5e2e` |
-| `docs/gap-analysis/GAP_REGISTER.csv` | Canonical gap register with inherited P00/P01 rows plus P02 rows `GAP-P02-01..04` |
-| `docs/Customer_Validation_Queue/` | Open P00, P01 and P02 owner questions (`CQ-P02-01..05` OPEN) |
-| `docs/DATABASE_SETUP.md` | PostgreSQL setup, migrations 0001-0005, connector workspace endpoints and P02 configuration |
+| `docs/phase-evidence/P02/` | Retained P02 completion evidence, 6 screenshots, logs, validation and Repomix |
+| `docs/phase-evidence/P03/P03_COMPLETION_REPORT.md` | P03 completion report |
+| `docs/phase-evidence/P03/P03_DECISION_DISPOSITIONS_AND_PROVENANCE.md` | Approved baseline, documentation provenance, DEC dispositions and reference dispositions (REF-01 ADAPT, Astera ADOPT, Set 02 Discovery ADAPT) |
+| `docs/phase-evidence/P03/validation/` | `P03_VALIDATION_RESULTS.csv` (20 checks) and `P03_DISCOVERY_VALIDATION.json` (19 checks, including RF-P02-03 closure) |
+| `docs/phase-evidence/P03/ui/` | 5 P03 discovery-workspace screenshots and walkthrough/API-UI parity JSON |
+| `docs/phase-evidence/P03/logs/` | 115-test backend log, 33-test P00 log, frontend build log, discovery validation log, UI logs, Repomix logs, tested commit and pip freeze |
+| `docs/phase-evidence/P03/repomix/` | Repomix snapshot, coverage manifest, summary at exact tested commit |
+| `docs/phase-evidence/P03/source/instructions_sha256.txt` | Governing documentation version/file checksums under owner-approved provenance mechanism |
+| `docs/phase-evidence/P03/P03_EVIDENCE_MANIFEST.csv`, `SHA256SUMS` | Evidence manifest (31 entries) and checksums |
+| `repomix/` | Latest sanitized Repomix, coverage manifest, summary and generation logs for exact tested commit `89c4aec` |
+| `docs/gap-analysis/GAP_REGISTER.csv` | Canonical gap register with inherited P00/P01/P02 rows plus P03 rows `GAP-P03-01..08` (RF-P02-01..04 canonicalized; GAP-P03-03 closed) |
+| `docs/Customer_Validation_Queue/` | Open P00, P01, P02 and P03 owner questions (`CQ-P03-01..06` OPEN) |
+| `docs/DATABASE_SETUP.md` | PostgreSQL setup, migrations 0001-0006, connector and discovery workspace endpoints and configuration |
 | `docs/REPO_LINKAGE.md` | Revision and evidence linkage record |
 | `APPLICATION_COMMITS.md` | Application commit references and validation results |
 
-## P02 validation status (developer-reproduced)
+## P03 validation status (developer-reproduced)
 
 | Validation | Evidence | Result |
 | --- | --- | --- |
-| Full backend suite | `docs/phase-evidence/P02/logs/pytest-p02-full.log` | 108 passed, 1 inherited deprecation warning, exit 0 |
-| Accepted P00 regression | `docs/phase-evidence/P02/logs/pytest-p00-regression.log` | 33 passed, exit 0 |
-| Frontend production build | `docs/phase-evidence/P02/logs/frontend-build-p02.log` | `tsc && vite build` passed, exit 0 |
-| Connector, restart and DB permission validation | `docs/phase-evidence/P02/validation/P02_CONNECTOR_VALIDATION.json` | 27/27 checks passed; 0001-0005 clean, repeat SKIPPED; 13 tables / 113 constraints / 13 triggers; real read-only role DML/DDL denied; source/destination rows unchanged |
-| Browser walkthrough | `docs/phase-evidence/P02/ui/P02_UI_WALKTHROUGH.json` | 6 steps PASS, 6 screenshots, 0 JS console errors, API-UI parity assertions passed |
-| V02-01 | Validation CSV and tests | PASS — capability registry and CSV/XLSX/PostgreSQL read adapters; unsupported capabilities fail closed |
-| V02-02 | Validation CSV and tests | PASS with limitation — no credentials in API/logs/audit/Repomix; allowlist, metadata/private blocking and TLS policy enforced; live TLS handshake NOT_RUN (`GAP-P02-01`) |
-| V02-03 | Validation CSV and tests | PASS — immutable versioned snapshots with provenance and hashes; changed input creates a new version |
-| V02-04 | Validation CSV and tests | PASS — bounded ingestion, oversize/corrupt/encrypted/macro/formula/bomb rejection, cancellation leaves no snapshot |
-| V02-05 | Validation JSON and tests | PASS — real read-only role and unchanged external records; revoked credentials fail safely |
+| Full backend suite | `docs/phase-evidence/P03/logs/pytest-p03-full.log` | 115 passed, 1 inherited deprecation warning, exit 0 |
+| Accepted P00 regression | `docs/phase-evidence/P03/logs/pytest-p00-regression.log` | 33 passed, exit 0 |
+| Frontend production build | `docs/phase-evidence/P03/logs/frontend-build-p03.log` | `tsc && vite build` passed, exit 0 |
+| Discovery, drift, masking and RF-P02-03 validation | `docs/phase-evidence/P03/validation/P03_DISCOVERY_VALIDATION.json` | 19/19 checks passed; 0001-0006 clean, repeat SKIPPED; 19 tables / 171 constraints / 23 triggers; restart retained rows beyond preview and profiles |
+| Browser walkthrough | `docs/phase-evidence/P03/ui/P03_UI_WALKTHROUGH.json` | 5 steps PASS, 5 screenshots, 0 JS console errors, API-UI parity assertions passed |
+| V03-01 | Validation CSV and tests | PASS — native PostgreSQL metadata and declared constraints preserved; CSV/XLSX constraints `UNKNOWN`; unsupported types flagged, not coerced |
+| V03-02 | Validation CSV and tests | PASS — exact bounded statistics, deterministic replay, labelled sampled profiles, inferred keys not enforced, sensitive ranges redacted |
+| V03-03 | Validation CSV and tests | PASS — schema hash changes, deterministic diffs and stale markers for dependent artifacts |
+| V03-04 | Validation CSV and tests | PASS with limitation — default masked preview, audited analyst-only unmask, denials audited, scope tested, no raw export route; customer masking policy open (`GAP-P03-06`) |
+| RF-P02-03 | Validation JSON and tests | CLOSED (developer evidence) — complete acquired rows available beyond preview, unchanged after source change and API restart, tenant isolation `404`; reviewer confirmation pending |
 
 ## Screenshots and UI boundary
 
-P02 connection-workspace screenshots are in `docs/phase-evidence/P02/ui/` and
-cover analyst empty registry, CSV health/schema, snapshot v1 preview, snapshot
-v2 history, redacted XLSX worksheet failure and reviewer read-only view. The
-frontend is a navigation aid; the backend enforces every connector action.
-Retained P01 screenshots are in `docs/phase-evidence/P01/ui/`.
+P03 discovery-workspace screenshots are in `docs/phase-evidence/P03/ui/` and
+cover empty workspace, analyst schema/profile/masked preview, schema drift and
+stale markers, sanitized diff error state and reviewer read-only view. The
+frontend is a navigation aid; the backend enforces every discovery action and
+masking rule. Retained P02 and P01 screenshots are in their phase folders.
 
 ## Open limitations
 
-- Live TLS handshake against a TLS-enabled test endpoint is NOT_RUN
-  (`GAP-P02-01`).
-- In-request chunk-boundary cancellation only; durable worker and worker
-  isolation remain deferred (`GAP-P02-02`, `GAP-P01-03`).
-- XLSX/CSV cell values are kept as inert text; typed mapping is deferred
-  (`GAP-P02-03`).
-- Customer connectivity, data handling, residency, retention, recovery, TLS
-  trust, limits and destination scope remain open in
-  `docs/Customer_Validation_Queue/P02_Business_Questions.md`.
-- Production identity and session management remain open (`CQ-P01-01`,
-  `GAP-P01-02`); production/deployment is not authorized (DEC-12).
 - Independent reviewer reproduction of tests, Repomix reconciliation and visual
   review remains outstanding; all submitted results are developer-reproduced.
+- Full-dataset profiling above 10,000 rows was not load-tested at scale
+  (`P03_EXACT_ROW_LIMIT` default 10,000; `P03_SAMPLE_ROWS` default 1,000);
+  sampled path is labelled non-exhaustive.
+- Live customer schema, customer data and production connectivity are
+  NOT_AUTHORIZED / NOT_RUN.
+- Raw export capability is absent and deferred (`GAP-P03-05`).
+- Customer masking/classification policy is provisional (`GAP-P03-06`).
+- CSV/XLSX constraints remain `UNKNOWN` (`GAP-P03-07`).
+- DEC-07 second domain and independent golden labels remain open
+  (`GAP-P03-08`).
+- RF-P02-01, RF-P02-02 and RF-P02-04 remain open accepted limitations
+  (`GAP-P03-01`, `GAP-P03-02`, `GAP-P03-04`).
+- P03 discussion URL and approved instructions repository SHA were not
+  supplied; recorded as `NOT_PROVIDED_PENDING`.
+- No customer or production deployment is authorized or claimed.

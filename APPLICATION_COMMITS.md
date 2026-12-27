@@ -1,5 +1,38 @@
 # Application commits and evidence references
 
+## P03 — Schema discovery and profiling
+
+- Approved P03 starting revision:
+  `65f27c05f6998beaafeeaddf7993f632622d9e7c`
+- Exact P03 tested implementation commit:
+  `89c4aecbb0934858039fb1c82a218e681d59d458`
+- Evidence/docs commit on application `main`:
+  `19a937e2b994c489159e12dd30bcdacbdbf42081`
+- Source comparison:
+  https://github.com/abhay-rabaniyos/project-26-crm-migration/compare/65f27c05f6998beaafeeaddf7993f632622d9e7c...89c4aecbb0934858039fb1c82a218e681d59d458
+- Full backend suite at tested commit: 115 passed, 1 inherited deprecation
+  warning, exit 0 (`docs/phase-evidence/P03/logs/pytest-p03-full.log`).
+- P00 regression: 33 passed, exit 0
+  (`docs/phase-evidence/P03/logs/pytest-p00-regression.log`).
+- Frontend production build: `tsc && vite build` passed, exit 0
+  (`docs/phase-evidence/P03/logs/frontend-build-p03.log`).
+- Clean migration 0001-0006 then repeat SKIPPED; schema 19 tables / 171
+  constraints / 23 triggers (`docs/phase-evidence/P03/validation/P03_DISCOVERY_VALIDATION.json`).
+- Discovery validation: 19/19 checks passed, including RF-P02-03 closure:
+  6-row dataset with preview 2 fully readable beyond preview, source change
+  created snapshot v2 without replacing v1, tenant isolation 404, API restart
+  retained rows (`snapshot_rows=6`, `snapshot_row_staging=0`) and profiles.
+- Role-controlled masking: default masked preview; explicit unmask only for
+  ANALYST on active project, audited; non-analyst 403
+  `MASKED_VALUE_ACCESS_DENIED`; no raw sensitive values in profiles, audit,
+  errors or logs; no raw export route.
+- Browser discovery workspace walkthrough: 5 steps, 5 screenshots, 0 JS
+  console errors, analyst and reviewer role journeys with API-UI parity.
+- P03 Repomix: 109 included of 253 tracked files, 951,630 bytes, SHA-256
+  `918643fa1512bc5dfcf2367d24aa4e680c5d132a170d3b123d947b2defe60830`.
+- P03 evidence repository commit: recorded in the P03 completion comment after
+  push and verified against the remote.
+
 ## P02 — Connector contracts and safe snapshot acquisition
 
 - Approved P02 starting revision:
